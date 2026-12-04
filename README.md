@@ -13,6 +13,20 @@ Official implementation of *Diffusion Augmented Retrieval: A Training-Free Appro
 
 ## Compare text-only and augmented retrieval
 
+### Which prompts are used for image generation?
+
+At each dialogue turn, R1 condenses the conversation into a retrieval query. R2 uses that query to describe the scene for the diffusion model. Section 3.2 gives this example of the shared R2 pattern.
+
+```text
+[Adjective] [Primary Subject] in [Setting], [Key Details]. Style: photorealistic.
+```
+
+The paper varies the wording, modifiers and emphasis across descriptions of the same scene. For example, given a bedroom with posters and a computer desk, one could write “A bedroom lined with posters, with a computer desk against the wall” or “A computer desk in a bedroom with posters on the walls.” These illustrate how the emphasis can change while retaining both details. The paper specifies one example pattern and does not enumerate separate templates for colour, setting and object details. [Paper, §3.2](https://arxiv.org/html/2501.15379v2#S3.SS2)
+
+In this release, [`dialog` in the validation JSON](dialogues/VisDial_v1_0_queries_val.json) contains the query text at successive turns. [`eval.py`](eval.py) reads one pre-generated image named `<dialogue_index>_<round>.jpg` per turn. The JSON does not contain a log of all generation prompts for the multi-image ablation.
+
+### Run the evaluator
+
 From the repository root, install PyTorch and its matching torchvision build for your device, then install the [BLIP dependencies](BLIP/requirements.txt) and run:
 
 ```bash
